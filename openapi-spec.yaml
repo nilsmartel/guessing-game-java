@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Guess a Number Hack API
+  version: 1.0.0
+  description: |
+    An API endpoint that takes an integer and responds with either "Too Low", "Too High", or "Hacked".
+servers:
+  - url: https://guess-a-number.azurewebsites.net
+paths:
+  /hack/{int32}:
+    get:
+      summary: Guess a number and hack the API
+      parameters:
+        - name: int32
+          in: path
+          required: true
+          description: Integer input to test against the hack challenge
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: The result of your guess
+          content:
+            application/json:
+              schema:
+                type: string
+                enum:
+                  - "Too Low"
+                  - "Too High"
+                  - "Hacked"
+        '400':
+          description: Invalid input (not an integer)
+          content:
+            application/json:
+              schema:
+                type: string
+                example: {"Message":"The request is invalid."}
